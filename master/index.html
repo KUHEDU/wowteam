@@ -514,7 +514,7 @@ function renderKpi() {
   const avg = rt ? Math.round(L.reduce((a, x) => a + (x.stars || 0) * (x.retro || 0), 0) / rt * 10) / 10 : 0;
   const T = [
     [L.length, '곳', '시범 부서', `PE디자이너 ${L.reduce((a, x) => a + x.adm.ped, 0)}명`],
-    [code.length, '곳', '부서코드를 정한 부서', `${L.length}곳 중`],
+    [code.length, '곳', '부서코드가 있는 부서', `${L.length}곳 중`],   // 12-14: 코드는 교육팀이 넣음(PED가 정하지 않음)
     [act.length, '곳', '이번 달 활동을 정한 부서', `코드 정한 ${code.length}곳 중`],
     [sum('rec'), '개', '활동 기록', `돌아보기 ${rt}개`],
     [ppl, '명', '참여한 사람', ros ? (ppl <= ros ? `명단 ${ros.toLocaleString()}명 중 ${pct}%` : `명단 ${ros.toLocaleString()}명`) : ''],
@@ -525,7 +525,7 @@ function renderKpi() {
 
 /* ── 부서 표 ── */
 const FILTERS = [
-  ['all', '전체', () => true], ['wait', '코드 대기', x => !x.code], ['noact', '활동 미정', x => x.code && !x.cur],
+  ['all', '전체', () => true], ['wait', '코드 없음', x => !x.code], ['noact', '활동 미정', x => x.code && !x.cur],
   ['norec', '기록 없음', x => !!x.cur && !x.rec], ['retro', '돌아보기 기간', x => inRetro(x)],
 ];
 function renderChips() {
@@ -551,7 +551,7 @@ function renderTable() {
   const R = rows();
   if (!R.length) { $('dtb').innerHTML = `<tr><td colspan="9" class="emp">${VIEW.q ? `‘${esc(VIEW.q)}’ 부서가 없어요.` : '이 조건에 맞는 부서가 없어요.'}</td></tr>`; return; }
   $('dtb').innerHTML = R.map(x => {
-    const st = !x.code ? '<span class="st">코드 대기</span>' : inRetro(x) ? '<span class="st rt">돌아보기 기간</span>' : `명단 ${x.roster}명 · PED ${x.adm.ped}`;
+    const st = !x.code ? '<span class="st">코드 없음</span>' : inRetro(x) ? '<span class="st rt">돌아보기 기간</span>' : `명단 ${x.roster}명 · PED ${x.adm.ped}`;
     const way = x.cur && S[x.cur.n] ? S[x.cur.n].way : '';
     const act = x.cur ? `<div class="act w-${way}">${em(x.cur.n)}<div><b>${SHORT[x.cur.n]}</b><span>${esc(x.cur.title || '활동 이름 없음')}</span></div></div>`
       : x.code ? '<span class="none">이번 달 활동 미정</span>' : '<span class="none">PE디자이너가 아직 부서코드를 정하지 않았어요</span>';
@@ -561,7 +561,7 @@ function renderTable() {
       <td class="r c-num num${x.rec ? '' : ' zero'}">${x.rec}</td><td class="r c-num num${x.retro ? '' : ' zero'}">${x.retro}</td>
       <td class="r c-ppl">${x.roster ? meter(x.people, x.roster, `참여 ${x.people}명 / 명단 ${x.roster}명`) : `<span class="num">${x.people}명</span>`}</td>
       <td class="r c-idx num">${x.retro && x.stars ? `<span class="star">★</span> ${Number(x.stars).toFixed(1)}` : '<span class="zero">—</span>'}</td>
-      <td class="r col-badge num${x.likes + x.cmts ? '' : ' zero'}">${x.likes + x.cmts}</td><td class="r col-last">${ago(x.last)}</td><td class="r col-push">${x.code ? '정함' : '<span class="zero">대기</span>'}</td></tr>`;
+      <td class="r col-badge num${x.likes + x.cmts ? '' : ' zero'}">${x.likes + x.cmts}</td><td class="r col-last">${ago(x.last)}</td><td class="r col-push">${x.code ? '있음' : '<span class="zero">없음</span>'}</td></tr>`;
   }).join('');
 }
 $('chips').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; VIEW.filter = b.dataset.f; renderChips(); renderTable(); };
@@ -576,7 +576,7 @@ function openDept(name, month) {
   $('dim').hidden = false; $('dr').hidden = false; document.body.style.overflow = 'hidden';
   $('drName').textContent = name;
   const x = H.list.find(v => v.name === name);
-  $('drSt').innerHTML = x ? (!x.code ? '<span class="st">코드 대기</span>' : inRetro(x) ? '<span class="st rt">돌아보기 기간</span>' : '') : '';
+  $('drSt').innerHTML = x ? (!x.code ? '<span class="st">코드 없음</span>' : inRetro(x) ? '<span class="st rt">돌아보기 기간</span>' : '') : '';
   if (!DR.data) $('drB').innerHTML = '<p class="emp">불러오는 중…</p>'; else $('drB').classList.add('loading');
   [...$('dtb').querySelectorAll('tr')].forEach(tr => tr.classList.toggle('sel', tr.dataset.n === name));
   $('drX').focus({ preventScroll: true });
@@ -676,7 +676,7 @@ function renderTo() {
 function renderPick() {
   if (!H) return;
   const q = NF.q.trim(), L = H.list.filter(x => !q || x.name.indexOf(q) >= 0).sort((a, b) => a.name.localeCompare(b.name, 'ko'));
-  $('pkL').innerHTML = L.map(x => `<label><input type="checkbox" value="${esc(x.name)}"${NF.pick.has(x.name) ? ' checked' : ''}><span>${esc(x.name)}</span>${x.code ? '' : '<i>코드 대기</i>'}</label>`).join('') || '<p class="none">맞는 부서가 없어요.</p>';
+  $('pkL').innerHTML = L.map(x => `<label><input type="checkbox" value="${esc(x.name)}"${NF.pick.has(x.name) ? ' checked' : ''}><span>${esc(x.name)}</span>${x.code ? '' : '<i>코드 없음</i>'}</label>`).join('') || '<p class="none">맞는 부서가 없어요.</p>';
   $('pkN').textContent = NF.pick.size ? `${NF.pick.size}곳 골랐어요 · ${[...NF.pick].slice(0, 3).join(', ')}${NF.pick.size > 3 ? ' 외' : ''}` : '받을 부서를 골라 주세요.';
 }
 function renderPreview() {
