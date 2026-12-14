@@ -428,7 +428,7 @@ const VIEW = { tab: 'dept', filter: 'all', q: '', sort: 'prog' }, NF = { to: 'al
 
 /* ── 서버 ── */
 function api(o) {
-  return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ t: IS_TEST ? 1 : 0, sid: ME && ME.sid, mpw: ME && ME.mpw }, o)) })
+  return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ t: IS_TEST ? 1 : 0, sid: ME && ME.sid, mpw: ME && ME.mpw, cur: '2026-12' }, o)) })
     .then(r => r.json());
 }
 const AUTH = /^(denied|pin|pinbad|pinlocked|pinset)$/;
