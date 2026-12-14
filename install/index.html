@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>홈 화면에 추가하기 · 12월 우리 부서 WOW</title>
+<link rel="icon" href="/wowteam/icon-192.png">
+<link rel="manifest" href="/wowteam/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/wowteam/icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;color:#151618;letter-spacing:-.02em;-webkit-font-smoothing:antialiased;min-height:100vh;
+  background:radial-gradient(60% 30% at 100% 0%,rgba(176,225,120,.5),transparent 70%),radial-gradient(50% 30% at 0% 45%,rgba(242,196,206,.45),transparent 70%),radial-gradient(60% 30% at 100% 100%,rgba(170,196,248,.5),transparent 70%),linear-gradient(180deg,#e7e8ec,#f5f5f6)}
+.wrap{max-width:480px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:12px}
+.top img{width:56px;height:56px;border-radius:14px;box-shadow:0 4px 14px rgba(20,24,40,.15)}
+.top p{font-size:13px;font-weight:700;color:#5d6270}
+.top b{display:block;font-size:17px;font-weight:800;color:#151618}
+h1{margin-top:22px;font-size:27px;font-weight:800;letter-spacing:-.05em;line-height:1.3}
+.lead{margin-top:8px;font-size:15px;font-weight:600;color:#5d6270;line-height:1.6}
+.seg{display:grid;grid-template-columns:1fr 1fr;padding:4px;margin-top:22px;border-radius:16px;background:rgba(20,22,30,.06)}
+.seg button{height:42px;border:0;border-radius:12px;background:none;font:inherit;font-size:15px;font-weight:800;color:#5d6270}
+.seg button.on{background:#fff;color:#151618;box-shadow:0 1px 3px rgba(20,24,40,.1)}
+.card{margin-top:14px;padding:22px 20px;border-radius:24px;background:#fff;box-shadow:0 1px 2px rgba(20,24,40,.04),0 10px 30px rgba(20,24,40,.06)}
+.card[hidden]{display:none}
+ol{list-style:none;display:grid;gap:18px}
+li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start}
+.no{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#2f55f0;color:#fff;font-size:14px;font-weight:800}
+li b{font-weight:800}
+li p{font-size:16px;font-weight:600;line-height:1.6}
+li small{display:block;margin-top:3px;font-size:13.5px;font-weight:600;color:#8a8f9c;line-height:1.5}
+.ico{display:inline-grid;place-items:center;vertical-align:-6px;width:26px;height:26px;margin:0 2px;border-radius:7px;background:#f0f1f4;color:#2f55f0}
+.ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:54px;margin-top:18px;border:0;border-radius:27px;background:#151618;color:#fff;font:inherit;font-size:16.5px;font-weight:800;text-decoration:none}
+.btn.lite{background:#fff;color:#151618;box-shadow:0 1px 3px rgba(20,24,40,.12)}
+.btn[hidden]{display:none}
+.tip{margin-top:14px;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.7);font-size:14px;font-weight:600;color:#3a3d46;line-height:1.6}
+.tip b{color:#151618;font-weight:800}
+.foot{margin-top:18px;font-size:13px;font-weight:600;color:#8a8f9c;line-height:1.6;text-align:center}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><img src="/wowteam/icon-192.png" alt=""><p>12월 시범운영<b>우리 부서 WOW</b></p></div>
+  <h1>휴대폰 홈 화면에<br>앱처럼 추가해요</h1>
+  <p class="lead">한 번 추가하면 홈 화면 아이콘을 눌러 바로 들어와요. 1분이면 돼요.</p>
+
+  <div class="seg" role="tablist">
+    <button type="button" id="tIos" role="tab">아이폰</button>
+    <button type="button" id="tAnd" role="tab">안드로이드</button>
+  </div>
+
+  <section class="card" id="pIos">
+    <ol>
+      <li><span class="no">1</span><p><b>사파리</b>로 열어요.<small>카카오톡·문자에서 열었다면 오른쪽 아래(또는 위) 메뉴에서 ‘Safari로 열기’를 눌러요.</small></p></li>
+      <li><span class="no">2</span><p>아래쪽 가운데 <b>공유</b> 버튼 <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg></span>을 눌러요.<small>버튼이 안 보이면 화면을 살짝 위로 올려 보세요.</small></p></li>
+      <li><span class="no">3</span><p>목록을 올려 <b>홈 화면에 추가</b> <span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span>를 눌러요.</p></li>
+      <li><span class="no">4</span><p>오른쪽 위 <b>추가</b>를 누르면 끝!<small>홈 화면에 ‘우리 부서 WOW’ 아이콘이 생겨요.</small></p></li>
+    </ol>
+  </section>
+
+  <section class="card" id="pAnd" hidden>
+    <ol>
+      <li><span class="no">1</span><p><b>크롬</b>으로 열어요.<small>카카오톡에서 열었다면 오른쪽 위 ⋮ → ‘다른 브라우저로 열기’를 눌러요. 삼성 인터넷도 돼요.</small></p></li>
+      <li><span class="no">2</span><p>오른쪽 위 <b>⋮</b> 메뉴를 눌러요.<small>삼성 인터넷은 아래쪽 ☰ 메뉴예요.</small></p></li>
+      <li><span class="no">3</span><p><b>홈 화면에 추가</b>(또는 <b>앱 설치</b>)를 눌러요.<small>삼성 인터넷은 ‘현재 페이지 추가 → 홈 화면’.</small></p></li>
+      <li><span class="no">4</span><p><b>설치</b>(또는 <b>추가</b>)를 누르면 끝!<small>홈 화면에 ‘우리 부서 WOW’ 아이콘이 생겨요.</small></p></li>
+    </ol>
+    <button type="button" class="btn" id="bInstall" hidden>지금 바로 설치하기</button>
+  </section>
+
+  <p class="tip">아이콘으로 열면 처음처럼 <b>사번과 부서코드</b>로 들어와요. 사번을 넣으면 우리 부서가 바로 떠요.</p>
+  <a class="btn lite" href="/wowteam/">우리 부서 WOW 열기</a>
+  <p class="foot">궁금한 점은 교육팀으로 알려 주세요.</p>
+</main>
+<script>
+const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function tab(k) {
+  document.getElementById('pIos').hidden = k !== 'ios'; document.getElementById('pAnd').hidden = k !== 'and';
+  document.getElementById('tIos').classList.toggle('on', k === 'ios'); document.getElementById('tAnd').classList.toggle('on', k === 'and');
+  document.getElementById('tIos').setAttribute('aria-selected', k === 'ios'); document.getElementById('tAnd').setAttribute('aria-selected', k === 'and');
+}
+document.getElementById('tIos').onclick = () => tab('ios');
+document.getElementById('tAnd').onclick = () => tab('and');
+tab(/Android/.test(ua) ? 'and' : ios ? 'ios' : 'ios');
+let prompt = null;   // 안드로이드 크롬: 설치 창을 바로 띄울 수 있으면 버튼 보이기
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt = e; document.getElementById('bInstall').hidden = false; });
+document.getElementById('bInstall').onclick = async () => { if (!prompt) return; prompt.prompt(); await prompt.userChoice.catch(() => {}); prompt = null; document.getElementById('bInstall').hidden = true; };
+</script>
+</body>
+</html>
