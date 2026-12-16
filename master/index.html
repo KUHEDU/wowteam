@@ -151,6 +151,15 @@ table.dt{width:100%;border-collapse:collapse}
 .gg{margin-top:10px;position:relative;height:6px;border-radius:3px;background:var(--track)}
 .gg u{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--ink)}
 .gg s{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--retro);border-radius:1px}
+.hw-box{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.hw-h{font-size:13px;font-weight:800;color:var(--sub);margin-bottom:10px}
+.hw{list-style:none;display:grid;gap:10px;margin:0;padding:0}
+.hw li{display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:14.5px;font-weight:700;line-height:1.55;letter-spacing:-.02em}
+.hw .no{width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12.5px;font-weight:800;display:grid;place-items:center;margin-top:0}
+.hw-p{font-size:14.5px;font-weight:700;line-height:1.6;white-space:pre-line}
+.hw-none{font-size:13.5px;font-weight:700;color:var(--mute)}
+.hw-exp{margin-top:14px;font-size:14px;font-weight:600;line-height:1.6;color:#2a2d35;white-space:pre-line}
+.hw-exp b{display:block;margin-bottom:3px;font-size:12.5px;font-weight:800;color:var(--sub)}
 .mon{margin-top:22px;display:flex;gap:6px;flex-wrap:wrap}
 .mon button{height:34px;padding:0 13px;border-radius:17px;font-size:13.5px;font-weight:800;color:var(--sub);background:var(--soft);display:inline-flex;align-items:center;gap:5px}
 .mon button img{width:18px;height:18px;object-fit:contain}
@@ -594,6 +603,17 @@ function closeDept() {
   [...$('dtb').querySelectorAll('tr.sel')].forEach(tr => tr.classList.remove('sel'));
   if (back && back.isConnected) back.focus({ preventScroll: true });
 }
+/* 활동 방법(1) 2) 3) 줄은 번호 단계로) + 기대하는 변화 — 시범 화면 '이렇게 해요'와 같은 규칙 */
+function howBlock(m) {
+  const lines = String(m.method || '').replace(/WoW/g, 'WOW').split(/\r?\n/).map(t => t.trim()).filter(Boolean), re = /^\d+\s*[).]\s*/;
+  let how = '';
+  if (lines.length) how = lines.filter(l => re.test(l)).length >= Math.min(2, lines.length)
+    ? `<ol class="hw">${lines.map((l, i) => `<li><span class="no">${i + 1}</span><span>${esc(l.replace(re, ''))}</span></li>`).join('')}</ol>`
+    : lines.map(l => `<p class="hw-p">${esc(l)}</p>`).join('');
+  else how = '<p class="hw-none">활동 방법을 적지 않았어요.</p>';
+  const exp = m.expect ? `<p class="hw-exp"><b>기대하는 변화</b>${esc(m.expect)}</p>` : '';
+  return `<div class="hw-box"><p class="hw-h">활동 방법</p>${how}${exp}</div>`;
+}
 function renderDept() {
   const o = DR.data, d = o.dept, x = H.list.find(v => v.name === d.name) || {}, bm = (o.stats && o.stats.byMonth) || {};
   const facts = [`명단 <b>${d.roster}</b>명`, d.ped ? `PE디자이너 <b>${d.ped}</b>명` : '', d.adm ? `부서장·관리자 <b>${d.adm}</b>명` : ''].filter(Boolean);
@@ -604,7 +624,7 @@ function renderDept() {
     const rs = Math.round((dayN(p.retroStart) - dayN(p.start)) / tot * 1000) / 10;
     act = `<div class="am w-${S[cur.n].way}">${em(cur.n)}<div class="am-t"><p class="am-s">${G(S[cur.n].s)}</p><p class="am-n">${esc(cur.title || '활동 이름 없음')}</p>
       <p class="am-p">${md(p.start)} – ${md(p.end)} · 돌아보기 ${md(p.retroStart)}부터 · ${o.today < p.start ? '시작 전' : o.today > p.end ? '끝남' : `${tot}일 중 ${pas}일째`}</p>
-      <div class="gg" aria-hidden="true"><u style="width:${Math.round(pas / tot * 100)}%"></u><s style="left:${rs}%"></s></div></div></div>`;
+      <div class="gg" aria-hidden="true"><u style="width:${Math.round(pas / tot * 100)}%"></u><s style="left:${rs}%"></s></div>${howBlock(cur)}</div></div>`;
   } else act = `<div class="am"><div class="am-t"><p class="am-n">${mname(o.cur)} 활동을 아직 정하지 않았어요</p><p class="am-p">PE디자이너·부서장이 시범 화면에서 정해요.</p></div></div>`;
   const months = o.months.map(m => m.month);
   if (months.indexOf(o.cur) < 0) months.unshift(o.cur);
